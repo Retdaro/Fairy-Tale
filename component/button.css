@@ -1,22 +1,27 @@
 .explore-btn {
+    width: 163px;
+    height: 44px;
     background-color: #BD815F;
     color: white;
     border: none;
     border-radius: 5px;
-    padding: 15px 30px;
-    font-size: 16px;
+
+    padding: 0;
+    font-size: 15px;
     font-weight: bold;
     cursor: pointer;
 
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 15px;
 
+    box-sizing: border-box;
     transition: 0.3s;
 }
 
 .explore-btn span {
-    font-size: 22px;
+    font-size: 10px;
 }
 
 .explore-btn:hover {
