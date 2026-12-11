@@ -1,0 +1,183 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+}
+
+/* ah header*/
+header {
+    width: 100%;
+    height: 80px;
+    padding: 0 60px;
+    background-color: #EFE0D7;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+.logo h3 {
+    font-size: 15px;
+    color: #3B2928;
+}
+
+/* nav */
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navbar a {
+    position: relative;
+    text-decoration: none;
+    color: #3B2928;
+    font-size: 14px;
+    font-weight: bold;
+
+    transition: color 0.3s ease;
+}
+
+/* HOVER UNDERLINE */
+.navbar a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: #A64B3C;
+    left: 0;
+    bottom: -5px;
+
+    transition: width 0.3s ease;
+}
+
+.navbar a:hover {
+    color: #A64B3C;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+/* ACTIVE PAGE */
+.navbar a.active {
+    color: #A64B3C;
+}
+
+.navbar a.active::after {
+    width: 100%;
+}
+
+/* hero 1*/
+
+.hero {
+    width: 100%;
+    padding: 30px 60px;
+    background-color: #FAF4EE;
+}
+
+.hero-content {
+    width: 100%;
+    min-height: 468px;
+    padding: 15px 25px;
+    background-color: #F2E5D9;
+    border-radius: 15px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+/* hero text */
+.hero-text {
+    width: 50%;
+}
+
+.subtitle {
+    font-size: 9px;
+    font-weight: bold;
+    color: #914B38;
+    letter-spacing: 0.5px;
+}
+
+.hero-text h1 {
+    font-family: 'Frauncesf';
+    font-size: 65px;
+    line-height: 1.1;
+    color: #292638;
+    margin: 12px 0;
+}
+
+.hero-text p {
+    font-size: 19px;
+    line-height: 1.7;
+    color: #71665F;
+    margin-bottom: 15px;
+    max-width: 360px;
+    font-family: 'Nunito';
+}
+
+/* hero button */
+.explore-btn {
+    width: 163px;
+    height: 44px;
+    background-color: #BD815F;
+    color: white;
+    border: none;
+    border-radius: 5px;
+
+    padding: 0;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: 'Nunito';
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.explore-btn span {
+    font-size: 10px;
+}
+
+.explore-btn:hover {
+    background-color: #663C38;
+}
+/* hero img */
+.hero-image {
+    width: 603px;
+    height: 416px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
