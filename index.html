@@ -1,90 +1,232 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Little Tales</title>
-    <link rel="stylesheet" href="style.css">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+    <!-- Our own color names and fonts. Change a color here and it updates everywhere. -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sand: '#EFE0D7',    // header background
+                        page: '#FAF4EE',    // hero outer background
+                        cream: '#F2E5D9',   // hero box background
+                        paper: '#F7EEE3',   // category section background
+                        ink: '#3B2928',     // main dark text
+                        clay: '#A64B3C',    // red-brown accent (links, small titles)
+                        caramel: '#BD815F', // button
+                        cocoa: '#68413E',   // button hover + footer
+                        night: '#292638',   // big hero title
+                        plum: '#2F2235',    // card titles
+                        bronze: '#A76D4D',  // small labels
+                        muted: '#71665F',   // hero paragraph
+                        mauve: '#66516B',   // category icons
+                        lilac: '#EEE8F8',   // category card colors
+                        blush: '#F6EAF0',
+                        sage: '#E8EEE0',
+                        peach: '#FCE9D2',
+                    },
+                    fontFamily: {
+                        fraunces: ['Fraunces', 'serif'],
+                        nunito: ['Nunito', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
 </head>
-<body>
 
-    <header>
+<!--
+  HOW RESPONSIVE WORKS IN TAILWIND
+  A class with no prefix applies to ALL screens (phone first).
+  sm:  = 640px and wider   md:  = 768px and wider   lg:  = 1024px and wider
+  Example: "px-4 lg:px-16" = small padding on phones, big padding on laptops.
+-->
+
+<!-- font-serif = Georgia style font for the whole page -->
+<body class="font-serif">
+
+    <!-- ========== HEADER ========== -->
+    <header class="h-20 px-4 sm:px-8 lg:px-16 bg-sand flex justify-between items-center sticky top-0 z-50">
+
         <!-- Logo -->
-        <div class="logo">
-            <img src="/images/logo.png" alt="Little Tales Logo">
-            <h3>Little Tales</h3>
+        <div class="flex items-center gap-2">
+            <img src="/images/logo.png" alt="Little Tales Logo" class="w-9 h-9">
+            <h3 class="font-bold text-ink">Little Tales</h3>
         </div>
 
-        <!-- nav -->
-        <div class="navbar">
-            <a href="#" class="active">Home</a>
-            <a href="#">Explore Stories</a>
-            <a href="#">Subscription</a>
-        </div>
+        <!-- Navigation for tablet + laptop (hidden on phones) -->
+        <nav class="hidden md:flex gap-6 text-sm font-bold">
+            <a href="#" class="text-clay border-b-2 border-clay">Home</a>
+            <a href="#" class="text-ink border-b-2 border-transparent hover:text-clay hover:border-clay transition">Explore Stories</a>
+            <a href="#" class="text-ink border-b-2 border-transparent hover:text-clay hover:border-clay transition">Subscription</a>
+        </nav>
+
+        <!-- Hamburger button (only on phones) -->
+        <button id="menu-open" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"
+                class="md:hidden p-2 text-ink">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
     </header>
 
-        <!-- jol dol hero1 -->
-    <section class="hero">
-        <div class="hero-content">
 
-            <div class="hero-text">
-                <span class="subtitle">THE LITTLE TALES LIBRARY</span>
+    <!-- ========== MOBILE MENU (phones only) ========== -->
 
-                <h1>
+    <!-- Dark background behind the menu. Click it to close. -->
+    <div id="menu-overlay" class="md:hidden fixed inset-0 z-[60] bg-black/40 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+    <!-- The menu panel slides in from the right -->
+    <aside id="mobile-menu" inert
+           class="md:hidden fixed top-0 right-0 z-[70] h-full w-64 bg-page border-l-4 border-clay shadow-xl
+                  translate-x-full transition-transform duration-300 p-6">
+
+        <!-- X button -->
+        <button id="menu-close" type="button" aria-label="Close menu" class="absolute top-5 right-5 p-1 text-clay">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24">
+                <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+        </button>
+
+        <nav class="mt-16 flex flex-col gap-6 font-bold">
+            <a href="#" class="block pb-2 text-clay border-b-2 border-clay">Home</a>
+            <a href="#" class="block pb-2 text-ink border-b-2 border-transparent hover:text-clay hover:border-clay transition">Explore Stories</a>
+            <a href="#" class="block pb-2 text-ink border-b-2 border-transparent hover:text-clay hover:border-clay transition">Subscription</a>
+        </nav>
+    </aside>
+
+
+    <!-- ========== HERO ========== -->
+    <section class="bg-page px-4 sm:px-8 lg:px-16 py-6 lg:py-8 mb-8">
+        <!-- Phone/tablet: text on top, image below. Laptop (lg): side by side. -->
+        <div class="bg-cream rounded-2xl p-5 sm:p-6 lg:min-h-[28rem] flex flex-col lg:flex-row items-center justify-between gap-8">
+
+            <!-- Text -->
+            <div class="w-full lg:w-1/2">
+                <span class="text-xs font-bold text-clay tracking-wide">THE LITTLE TALES LIBRARY</span>
+
+                <h1 class="font-fraunces text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-night my-3">
                     Big adventures for<br>
                     little readers.
                 </h1>
 
-                <p>
+                <p class="font-nunito text-base sm:text-lg leading-relaxed text-muted max-w-sm mb-4">
                     Find magical stories for curious minds.
                     Read together, or listen along at bedtime.
                 </p>
 
-                <button class="explore-btn">Explore stories
-                    <span>→</span>
+                <button class="font-nunito font-bold text-white bg-caramel hover:bg-cocoa transition rounded px-6 py-3 flex items-center gap-3">
+                    Explore stories
+                    <span class="text-xs">→</span>
                 </button>
             </div>
 
-            <div class="hero-image">
-                <img src="/images/hero1.jpeg" alt="Magical storybook illustration">
+            <!-- Image -->
+            <div class="w-full lg:w-1/2">
+                <img src="/images/hero1.jpeg" alt="Magical storybook illustration" class="w-full h-64 sm:h-80 lg:h-96 object-cover rounded-xl">
             </div>
 
         </div>
     </section>
 
- <!-- jol dol hero3 -->
 
-    <section class="category-section">
-        <div class="category-container">
+    <!-- ========== FEATURED STORIES ========== -->
+    <section class="max-w-6xl mx-auto my-12 lg:my-20 px-4 sm:px-10">
+        <p class="text-xs font-bold uppercase tracking-wider text-bronze mb-1">Editor’s picks</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-plum mb-2">Featured stories</h2>
+        <p class="text-gray-500 mb-8">Three lovely places to begin.</p>
 
-            <p class="small-title">FIND YOUR NEXT TALE</p>
-            <h2>Browse by category</h2>
+        <!-- 1 column on phones, 2 on tablets, 3 on laptops -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-            <div class="category-list">
+            <!-- Card 1 -->
+            <a href="fox.html" class="flex flex-col bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-2 transition">
+                <img src="/images/img card.png" alt="A fox watching the full moon over a forest pond" class="w-full h-56 object-cover">
+                <div class="p-5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-bronze mb-2">Bedtime</p>
+                    <h3 class="text-xl sm:text-2xl font-bold text-plum mb-2">The Fox and the Moon</h3>
+                    <p class="text-gray-500 mb-4">A curious fox follows a silver glow into the quiet woods.</p>
+                    <p class="flex items-center gap-3 text-sm text-gray-500">
+                        <span class="bg-peach text-bronze font-semibold px-3 py-1 rounded-full">Ages 5–7</span>
+                        4 min read
+                    </p>
+                </div>
+            </a>
 
-                <div class="category-card bedtime">
-                    <span class="category-icon">☾</span>
-                    <h3>Bedtime</h3>
-                    <p>Soft stories to end the day.</p>
+            <!-- Card 2 -->
+            <a href="duckling.html" class="flex flex-col bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-2 transition">
+                <img src="/images/card1.png" alt="A duckling walking under a lantern in the rain" class="w-full h-56 object-cover">
+                <div class="p-5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-bronze mb-2">Kindness</p>
+                    <h3 class="text-xl sm:text-2xl font-bold text-plum mb-2">The Lantern in the Rain</h3>
+                    <p class="text-gray-500 mb-4">A little lantern helps a lost duckling find its way home.</p>
+                    <p class="flex items-center gap-3 text-sm text-gray-500">
+                        <span class="bg-peach text-bronze font-semibold px-3 py-1 rounded-full">Ages 4–6</span>
+                        3 min read
+                    </p>
+                </div>
+            </a>
+
+            <!-- Card 3 -->
+            <a href="garden.html" class="flex flex-col bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-2 transition">
+                <img src="/images/card2.png" alt="A girl watering flowers in a garden" class="w-full h-56 object-cover">
+                <div class="p-5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-bronze mb-2">Magic</p>
+                    <h3 class="text-xl sm:text-2xl font-bold text-plum mb-2">Mina and the Cloud Garden</h3>
+                    <p class="text-gray-500 mb-4">Mina plants a tiny seed and finds a garden above the clouds.</p>
+                    <p class="flex items-center gap-3 text-sm text-gray-500">
+                        <span class="bg-peach text-bronze font-semibold px-3 py-1 rounded-full">Ages 6–8</span>
+                        5 min read
+                    </p>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- ========== BROWSE BY CATEGORY ========== -->
+    <section class="bg-paper px-4 sm:px-6 py-8">
+        <div class="max-w-6xl mx-auto">
+
+            <p class="font-sans text-xs font-bold text-clay tracking-wide mb-1">FIND YOUR NEXT TALE</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-ink mb-4">Browse by category</h2>
+
+            <!-- 2 columns on phones/tablets, 4 on laptops -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+
+                <div class="bg-lilac p-4 rounded min-h-28 cursor-pointer hover:-translate-y-1 transition">
+                    <span class="block text-2xl text-mauve">☾</span>
+                    <h3 class="text-lg font-bold text-ink">Bedtime</h3>
+                    <p class="font-sans text-sm text-gray-500">Soft stories to end the day.</p>
                 </div>
 
-                <div class="category-card magic">
-                    <span class="category-icon">✣</span>
-                    <h3>Magic</h3>
-                    <p>A sprinkle of the impossible.</p>
+                <div class="bg-blush p-4 rounded min-h-28 cursor-pointer hover:-translate-y-1 transition">
+                    <span class="block text-2xl text-mauve">✣</span>
+                    <h3 class="text-lg font-bold text-ink">Magic</h3>
+                    <p class="font-sans text-sm text-gray-500">A sprinkle of the impossible.</p>
                 </div>
 
-                <div class="category-card adventure">
-                    <span class="category-icon">♧</span>
-                    <h3>Adventure</h3>
-                    <p>Big quests for little readers.</p>
+                <div class="bg-sage p-4 rounded min-h-28 cursor-pointer hover:-translate-y-1 transition">
+                    <span class="block text-2xl text-mauve">♧</span>
+                    <h3 class="text-lg font-bold text-ink">Adventure</h3>
+                    <p class="font-sans text-sm text-gray-500">Big quests for little readers.</p>
                 </div>
 
-                <div class="category-card kindness">
-                    <span class="category-icon">♡</span>
-                    <h3>Kindness</h3>
-                    <p>Gentle tales about caring.</p>
+                <div class="bg-peach p-4 rounded min-h-28 cursor-pointer hover:-translate-y-1 transition">
+                    <span class="block text-2xl text-mauve">♡</span>
+                    <h3 class="text-lg font-bold text-ink">Kindness</h3>
+                    <p class="font-sans text-sm text-gray-500">Gentle tales about caring.</p>
                 </div>
 
             </div>
@@ -92,6 +234,108 @@
     </section>
 
 
+    <!-- ========== POPULAR STORIES ========== -->
+    <section class="max-w-6xl mx-auto my-12 lg:my-20 px-4 sm:px-10">
+        <p class="text-xs font-bold uppercase tracking-wider text-bronze mb-1">READER FAVORITES</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-plum mb-2">Popular stories</h2>
+        <p class="text-gray-500 mb-8">The ones little readers come back to again and again.</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <a href="fox.html" class="flex flex-col bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-2 transition">
+                <img src="/images/card3.png" alt="A fox watching the full moon over a forest pond" class="w-full h-56 object-cover">
+                <div class="p-5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-bronze mb-2">ADVENTURE</p>
+                    <h3 class="text-xl sm:text-2xl font-bold text-plum mb-2">The Rabbit and the River</h3>
+                    <p class="text-gray-500 mb-4">A brave little rabbit looks for a way across a rushing river.</p>
+                    <p class="flex items-center gap-3 text-sm text-gray-500">
+                        <span class="bg-peach text-bronze font-semibold px-3 py-1 rounded-full">Ages 5–7</span>
+                        4 min read
+                    </p>
+                </div>
+            </a>
+
+            <a href="duckling.html" class="flex flex-col bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-2 transition">
+                <img src="/images/card4.png" alt="A duckling walking under a lantern in the rain" class="w-full h-56 object-cover">
+                <div class="p-5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-bronze mb-2">BEDTIME</p>
+                    <h3 class="text-xl sm:text-2xl font-bold text-plum mb-2">The Bear Who Couldn’t Sleep</h3>
+                    <p class="text-gray-500 mb-4">A tired bear learns to listen to the soft sounds of the forest.</p>
+                    <p class="flex items-center gap-3 text-sm text-gray-500">
+                        <span class="bg-peach text-bronze font-semibold px-3 py-1 rounded-full">Ages 4–6</span>
+                        3 min read
+                    </p>
+                </div>
+            </a>
+
+            <a href="garden.html" class="flex flex-col bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-2 transition">
+                <img src="/images/card5.png" alt="A girl watering flowers in a garden" class="w-full h-56 object-cover">
+                <div class="p-5">
+                    <p class="text-xs font-bold uppercase tracking-wider text-bronze mb-2">MAGIC</p>
+                    <h3 class="text-xl sm:text-2xl font-bold text-plum mb-2">The Dragon’s Pocket</h3>
+                    <p class="text-gray-500 mb-4">A shy dragon discovers that sharing can be its own kind of magic.</p>
+                    <p class="flex items-center gap-3 text-sm text-gray-500">
+                        <span class="bg-peach text-bronze font-semibold px-3 py-1 rounded-full">Ages 6–8</span>
+                        5 min read
+                    </p>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- ========== FOOTER ========== -->
+    <!-- Phones: stacked and centered. Tablet/laptop (md): one row. -->
+    <footer class="bg-cocoa px-6 md:px-9 py-6 md:py-0 md:h-24 flex flex-col md:flex-row items-center justify-center md:justify-between gap-4 text-center">
+
+        <div class="flex items-center gap-2">
+            <img src="/images/logo.png" alt="Little Tales Logo" class="w-9 h-9 bg-white/10 p-1 rounded-lg">
+            <h3 class="text-white text-2xl font-bold">Little Tales</h3>
+        </div>
+
+        <p class="text-white/80 text-sm">A little wonder before lights out.</p>
+
+        <div class="flex gap-6 text-sm">
+            <a href="#" class="text-white hover:text-orange-200 transition">Home</a>
+            <a href="#" class="text-white hover:text-orange-200 transition">Explore Stories</a>
+            <a href="#" class="text-white hover:text-orange-200 transition">Subscription</a>
+        </div>
+    </footer>
+
+
+    <!-- ========== MOBILE MENU SCRIPT ========== -->
+    <script>
+        const openBtn  = document.getElementById('menu-open');
+        const closeBtn = document.getElementById('menu-close');
+        const menu     = document.getElementById('mobile-menu');
+        const overlay  = document.getElementById('menu-overlay');
+
+        function openMenu() {
+            menu.classList.remove('translate-x-full');            // slide in
+            overlay.classList.remove('opacity-0', 'pointer-events-none'); // show dark background
+            menu.inert = false;
+            openBtn.setAttribute('aria-expanded', 'true');
+            document.body.classList.add('overflow-hidden');       // stop page scrolling behind
+        }
+
+        function closeMenu() {
+            menu.classList.add('translate-x-full');               // slide out
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+            menu.inert = true;
+            openBtn.setAttribute('aria-expanded', 'false');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        openBtn.addEventListener('click', openMenu);
+        closeBtn.addEventListener('click', closeMenu);
+        overlay.addEventListener('click', closeMenu);
+        menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+        // If the screen becomes wide (rotate / resize), make sure the menu is closed
+        window.matchMedia('(min-width: 768px)').addEventListener('change', e => { if (e.matches) closeMenu(); });
+    </script>
 
 </body>
 </html>
