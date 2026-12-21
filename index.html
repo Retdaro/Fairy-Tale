@@ -6,7 +6,7 @@
     <title>Little Tales</title>
 
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Nunito:wght@400;700;800&family=Battambang:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -43,6 +43,30 @@
             },
         };
     </script>
+    <style>
+        /* One font set per language. Change fonts here. */
+        :root { --body: 'Nunito', sans-serif; --head: 'Fraunces', serif; }
+        html[lang="km"] { --body: 'Battambang', sans-serif; --head: 'Battambang', serif; }
+        html[lang="zh-CN"] { --body: 'Source Han Sans SC', 'Noto Sans SC', sans-serif; --head: var(--body); }
+        body, body p, body a, body span, body button { font-family: var(--body) !important; }
+        body h1, body h2, body h3 { font-family: var(--head) !important; }
+        /* Each language name always uses its own font */
+        body [data-lang="en"] { font-family: 'Nunito', sans-serif !important; }
+        body [data-lang="km"] { font-family: 'Battambang', sans-serif !important; }
+        body [data-lang="zh-CN"] { font-family: 'Source Han Sans SC', 'Noto Sans SC', sans-serif !important; }
+        /* Khmer needs taller lines; no letter spacing for Khmer or Chinese */
+        html[lang="km"] body * { letter-spacing: 0 !important; }
+        html[lang="km"] :is(h1, h2, h3, p) { line-height: 1.7 !important; }
+        html[lang="km"] h1 { font-size: clamp(1.8rem, 4.5vw, 3rem) !important; }
+        html[lang="zh-CN"] :is(h1, h2) { letter-spacing: 0; line-height: 1.35; }
+
+        [data-lang][aria-pressed="true"] { background: #A64B3C; color: #fff; }
+        #mobile-menu nav a { opacity: 0; transform: translateX(24px); transition: opacity .3s, transform .3s, background-color .2s; }
+        #mobile-menu:not(.translate-x-full) nav a { opacity: 1; transform: none; }
+        #mobile-menu nav a:nth-child(2) { transition-delay: .07s; }
+        #mobile-menu nav a:nth-child(3) { transition-delay: .14s; }
+        @media (prefers-reduced-motion: reduce) { #mobile-menu, #mobile-menu nav a { transition: none !important; } }
+    </style>
 </head>
 
 <!--
@@ -61,7 +85,7 @@
         <!-- Logo -->
         <div class="flex items-center gap-2">
             <img src="/images/logo.png" alt="Little Tales Logo" class="w-9 h-9">
-            <h3 class="font-bold text-ink">Little Tales</h3>
+            <h3 class="font-bold text-ink">Fairy Tales</h3>
         </div>
 
         <!-- Navigation for tablet + laptop (hidden on phones) -->
@@ -71,6 +95,20 @@
             <a href="#" class="text-ink border-b-2 border-transparent hover:text-clay hover:border-clay transition">Subscription</a>
         </nav>
 
+        <!-- Language + hamburger -->
+        <div class="flex items-center gap-2">
+            <div id="lang" class="relative hidden md:block">
+                <button id="lang-toggle" type="button" aria-expanded="false" aria-label="Choose language"
+                        class="flex items-center gap-2 rounded-full border-2 border-clay/40 hover:border-clay px-3 py-1.5 text-sm font-bold text-ink transition">
+                    <span aria-hidden="true">🌐</span><span id="lang-name">English</span><span aria-hidden="true" class="text-xs">▾</span>
+                </button>
+                <div id="lang-list" class="hidden absolute right-0 mt-2 w-40 rounded-xl bg-page p-1 shadow-xl border border-clay/20 text-sm font-bold text-ink">
+                    <button type="button" data-lang="en" class="block w-full text-left rounded-lg px-3 py-2 hover:bg-sand">English</button>
+                    <button type="button" data-lang="km" class="block w-full text-left rounded-lg px-3 py-2 hover:bg-sand">ខ្មែរ</button>
+                    <button type="button" data-lang="zh-CN" class="block w-full text-left rounded-lg px-3 py-2 hover:bg-sand">中文</button>
+                </div>
+            </div>
+
         <!-- Hamburger button (only on phones) -->
         <button id="menu-open" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"
                 class="md:hidden p-2 text-ink">
@@ -78,6 +116,7 @@
                 <path d="M4 6h16M4 12h16M4 18h16" />
             </svg>
         </button>
+        </div>
     </header>
 
 
@@ -88,21 +127,33 @@
 
     <!-- The menu panel slides in from the right -->
     <aside id="mobile-menu" inert
-           class="md:hidden fixed top-0 right-0 z-[70] h-full w-64 bg-page border-l-4 border-clay shadow-xl
-                  translate-x-full transition-transform duration-300 p-6">
+           class="md:hidden fixed top-0 right-0 z-[70] h-full w-[85%] max-w-xs bg-page rounded-l-3xl shadow-2xl
+                  translate-x-full transition-transform duration-300 p-6 flex flex-col overflow-y-auto">
 
-        <!-- X button -->
-        <button id="menu-close" type="button" aria-label="Close menu" class="absolute top-5 right-5 p-1 text-clay">
-            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24">
-                <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
-        </button>
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <img src="/images/logo.png" alt="" class="w-9 h-9">
+                <h3 class="font-bold text-ink">Fairy Tales</h3>
+            </div>
+            <button id="menu-close" type="button" aria-label="Close menu" class="p-2 rounded-full bg-sand text-clay">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+        </div>
 
-        <nav class="mt-16 flex flex-col gap-6 font-bold">
-            <a href="#" class="block pb-2 text-clay border-b-2 border-clay">Home</a>
-            <a href="#" class="block pb-2 text-ink border-b-2 border-transparent hover:text-clay hover:border-clay transition">Explore Stories</a>
-            <a href="#" class="block pb-2 text-ink border-b-2 border-transparent hover:text-clay hover:border-clay transition">Subscription</a>
+        <nav class="mt-8 flex flex-col gap-2 font-bold text-lg">
+            <a href="#" class="flex items-center justify-between rounded-2xl px-4 py-3 bg-peach text-clay"><span>Home</span><span aria-hidden="true">⌂</span></a>
+            <a href="#" class="flex items-center justify-between rounded-2xl px-4 py-3 text-ink hover:bg-lilac"><span>Explore Stories</span><span aria-hidden="true">☾</span></a>
+            <a href="#" class="flex items-center justify-between rounded-2xl px-4 py-3 text-ink hover:bg-blush"><span>Subscription</span><span aria-hidden="true">♡</span></a>
         </nav>
+
+        <div class="mt-auto pt-6">
+            <div class="grid grid-cols-3 gap-1 rounded-full bg-sand p-1">
+                <button type="button" data-lang="en" class="rounded-full py-2 text-sm font-bold text-ink transition">English</button>
+                <button type="button" data-lang="km" class="rounded-full py-2 text-sm font-bold text-ink transition">ខ្មែរ</button>
+                <button type="button" data-lang="zh-CN" class="rounded-full py-2 text-sm font-bold text-ink transition">中文</button>
+            </div>
+            <p class="mt-4 text-center text-sm text-muted">A little wonder before lights out.</p>
+        </div>
     </aside>
 
 
@@ -291,7 +342,7 @@
 
         <div class="flex items-center gap-2">
             <img src="/images/logo.png" alt="Little Tales Logo" class="w-9 h-9 bg-white/10 p-1 rounded-lg">
-            <h3 class="text-white text-2xl font-bold">Little Tales</h3>
+            <h3 class="text-white text-2xl font-bold">Fairy Tales</h3>
         </div>
 
         <p class="text-white/80 text-sm">A little wonder before lights out.</p>
@@ -335,6 +386,91 @@
 
         // If the screen becomes wide (rotate / resize), make sure the menu is closed
         window.matchMedia('(min-width: 768px)').addEventListener('change', e => { if (e.matches) closeMenu(); });
+    </script>
+
+    <!-- ========== LANGUAGES ========== -->
+    <!-- Each line: "English text": [Khmer, Chinese]. Add new page text here. -->
+    <script>
+        const T = {
+            "Fairy Tales": ["រឿងនិទាន", "童话故事"],
+            "Home": ["ទំព័រដើម", "首页"],
+            "Explore Stories": ["ស្វែងរករឿង", "探索故事"],
+            "Explore stories": ["ស្វែងរករឿង", "探索故事"],
+            "Subscription": ["ការជាវ", "订阅"],
+            "THE LITTLE TALES LIBRARY": ["បណ្ណាល័យរឿងតូចៗ", "小故事图书馆"],
+            "Big adventures for": ["ការផ្សងព្រេងដ៏ធំ", "小读者的"],
+            "little readers.": ["សម្រាប់អ្នកអានតូចៗ។", "大冒险。"],
+            "Find magical stories for curious minds. Read together, or listen along at bedtime.": ["ស្វែងរករឿងវេទមន្តសម្រាប់ក្មេងចង់ដឹងចង់ឃើញ។ អានជាមួយគ្នា ឬស្តាប់មុនពេលចូលគេង។", "为充满好奇的孩子寻找奇妙故事。一起阅读，或在睡前聆听。"],
+            "Editor’s picks": ["ជម្រើសរបស់អ្នកកែសម្រួល", "编辑精选"],
+            "Featured stories": ["រឿងពិសេស", "精选故事"],
+            "Three lovely places to begin.": ["រឿងល្អៗបីសម្រាប់ចាប់ផ្តើម។", "从这三个好故事开始。"],
+            "Bedtime": ["មុនពេលគេង", "睡前"],
+            "BEDTIME": ["មុនពេលគេង", "睡前"],
+            "Kindness": ["ចិត្តល្អ", "善良"],
+            "Magic": ["វេទមន្ត", "魔法"],
+            "MAGIC": ["វេទមន្ត", "魔法"],
+            "Adventure": ["ផ្សងព្រេង", "冒险"],
+            "ADVENTURE": ["ផ្សងព្រេង", "冒险"],
+            "The Fox and the Moon": ["កញ្ជ្រោង និងព្រះចន្ទ", "狐狸与月亮"],
+            "A curious fox follows a silver glow into the quiet woods.": ["កញ្ជ្រោងចង់ដឹងមួយ ដើរតាមពន្លឺពណ៌ប្រាក់ចូលទៅក្នុងព្រៃស្ងាត់។", "一只好奇的狐狸追着银光走进寂静的树林。"],
+            "The Lantern in the Rain": ["ចង្កៀងក្នុងភ្លៀង", "雨中的灯笼"],
+            "A little lantern helps a lost duckling find its way home.": ["ចង្កៀងតូចមួយជួយកូនទាវង្វេងរកផ្លូវទៅផ្ទះ។", "一盏小灯笼帮助迷路的小鸭找到回家的路。"],
+            "Mina and the Cloud Garden": ["មីណា និងសួនលើពពក", "米娜与云中花园"],
+            "Mina plants a tiny seed and finds a garden above the clouds.": ["មីណាដាំគ្រាប់ពូជតូចមួយ ហើយរកឃើញសួនមួយនៅលើពពក។", "米娜种下一粒小种子，发现了云上的花园。"],
+            "The Rabbit and the River": ["ទន្សាយ និងទន្លេ", "小兔子与河"],
+            "A brave little rabbit looks for a way across a rushing river.": ["ទន្សាយតូចក្លាហានមួយ រកវិធីឆ្លងទន្លេដែលហូរខ្លាំង។", "一只勇敢的小兔子寻找过河的办法。"],
+            "The Bear Who Couldn’t Sleep": ["ខ្លាឃ្មុំដែលគេងមិនលក់", "睡不着的熊"],
+            "A tired bear learns to listen to the soft sounds of the forest.": ["ខ្លាឃ្មុំអស់កម្លាំងមួយ រៀនស្តាប់សំឡេងតិចៗក្នុងព្រៃ។", "一只疲倦的熊学会聆听森林里轻柔的声音。"],
+            "The Dragon’s Pocket": ["ហោប៉ៅរបស់នាគ", "小龙的口袋"],
+            "A shy dragon discovers that sharing can be its own kind of magic.": ["នាគខ្មាសអៀនមួយ ដឹងថាការចែករំលែកក៏ជាវេទមន្តមួយដែរ។", "一条害羞的小龙发现，分享也是一种魔法。"],
+            "Ages 5–7": ["អាយុ ៥–៧ ឆ្នាំ", "5–7岁"],
+            "Ages 4–6": ["អាយុ ៤–៦ ឆ្នាំ", "4–6岁"],
+            "Ages 6–8": ["អាយុ ៦–៨ ឆ្នាំ", "6–8岁"],
+            "3 min read": ["អាន ៣ នាទី", "阅读3分钟"],
+            "4 min read": ["អាន ៤ នាទី", "阅读4分钟"],
+            "5 min read": ["អាន ៥ នាទី", "阅读5分钟"],
+            "FIND YOUR NEXT TALE": ["រករឿងបន្ទាប់របស់អ្នក", "寻找下一个故事"],
+            "Browse by category": ["រកមើលតាមប្រភេទ", "按类别浏览"],
+            "Soft stories to end the day.": ["រឿងស្រទន់ៗសម្រាប់បញ្ចប់ថ្ងៃ។", "温柔的故事，陪伴一天结束。"],
+            "A sprinkle of the impossible.": ["ភាពអស្ចារ្យបន្តិចបន្តួច។", "一点点不可思议。"],
+            "Big quests for little readers.": ["បេសកកម្មធំៗសម្រាប់អ្នកអានតូចៗ។", "小读者的大探险。"],
+            "Gentle tales about caring.": ["រឿងទន់ភ្លន់អំពីការយកចិត្តទុកដាក់។", "关于关爱的温暖故事。"],
+            "READER FAVORITES": ["រឿងដែលអ្នកអានចូលចិត្ត", "读者最爱"],
+            "Popular stories": ["រឿងពេញនិយម", "热门故事"],
+            "The ones little readers come back to again and again.": ["រឿងដែលអ្នកអានតូចៗត្រឡប់មកអានម្តងហើយម្តងទៀត។", "小读者们一读再读的故事。"],
+            "A little wonder before lights out.": ["ភាពអស្ចារ្យបន្តិចមុនពេលបិទភ្លើង។", "熄灯前的一点奇妙。"]
+        };
+        const names = { en: 'English', km: 'ខ្មែរ', 'zh-CN': '中文' };
+        const clean = t => t.replace(/\s+/g, ' ').trim();
+        const texts = [];
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+            const key = clean(walker.currentNode.nodeValue);
+            if (T[key]) texts.push([walker.currentNode, key]);
+        }
+        const toggle = document.getElementById('lang-toggle');
+        const list = document.getElementById('lang-list');
+        const showList = open => { list.classList.toggle('hidden', !open); toggle.setAttribute('aria-expanded', open); };
+
+        function setLang(lang) {
+            if (!names[lang]) lang = 'en';
+            const i = ['km', 'zh-CN'].indexOf(lang);
+            texts.forEach(([node, key]) => node.nodeValue = i < 0 ? key : T[key][i]);
+            document.documentElement.lang = lang;
+            document.getElementById('lang-name').textContent = names[lang];
+            document.getElementById('lang-name').style.fontFamily = 'var(--body)';
+            document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+            try { localStorage.setItem('lang', lang); } catch (e) {}
+        }
+
+        toggle.addEventListener('click', () => showList(list.classList.contains('hidden')));
+        document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.lang); showList(false); }));
+        document.addEventListener('click', e => { if (!e.target.closest('#lang')) showList(false); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') showList(false); });
+
+        let saved = 'en';
+        try { saved = localStorage.getItem('lang') || 'en'; } catch (e) {}
+        setLang(saved);
     </script>
 
 </body>
